@@ -1,0 +1,17 @@
+class Solution {
+    public int repeatedNTimes(int[] nums) {
+        HashMap<Integer,Integer> map =new HashMap<>();
+
+        for(int n : nums){
+            map.put(n,map.getOrDefault(n,0)+1);
+
+        }
+        int l =nums.length/2;
+        for(int k : map.keySet()){
+            if(map.get(k) == l ){
+                return k;
+            }
+        }
+        return -1;
+    }
+}
