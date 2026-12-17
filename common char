@@ -1,0 +1,45 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLine()) return;
+        
+        String s = sc.nextLine();
+        
+        // Remove "A =", brackets, and all double quotes
+        s = s.replace("A =", "")
+             .replace("[", "")
+             .replace("]", "")
+             .replace("\"", "")
+             .trim();
+        
+        if (s.isEmpty()) {
+            System.out.println("\"\""); // Or System.out.println(""); depending on platform
+            return;
+        }
+
+        // Split by comma and trim any surrounding whitespace
+        String[] parts = s.split("\\s*,\\s*");
+        
+        // Print result (add quotes if your grading platform requires them)
+        System.out.println("\"" + longpre(parts) + "\""); 
+    }
+
+    public static String longpre(String[] parts) {
+        if (parts == null || parts.length == 0) return "";
+        
+        Arrays.sort(parts);
+        char[] first = parts[0].toCharArray();
+        char[] last = parts[parts.length - 1].toCharArray();
+        
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < Math.min(first.length, last.length); i++) {
+            if (first[i] != last[i]) {
+                break;
+            }
+            sb.append(first[i]);
+        }
+        return sb.toString();
+    }
+}
